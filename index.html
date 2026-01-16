@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast - 5 Year Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon (weather emoji) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌤️</text></svg>">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>🌤️ Weather Forecast</h1>
+        <p>Predictions based on 5 years of historical data</p>
+    </header>
+
+    <!-- Search Section -->
+    <section id="search-section">
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="cityInput" 
+                placeholder="Enter city name (e.g., London, New York)"
+            >
+            <button id="searchButton">Search</button>
+        </div>
+        <button id="locationButton">📍 Use My Location</button>
+        
+        <!-- Temperature Unit Toggle -->
+        <div class="unit-toggle">
+            <span>Temperature Unit:</span>
+            <button id="celsiusBtn" class="unit-btn active">°C</button>
+            <button id="fahrenheitBtn" class="unit-btn">°F</button>
+        </div>
+        
+        <p id="errorMessage"></p>
+    </section>
+
+    <!-- Loading Spinner -->
+    <section id="loading" class="hidden">
+        <div class="spinner"></div>
+        <p id="loadingMessage">Fetching weather data...</p>
+        <div class="loading-steps">
+            <p id="loadingStep">Initializing...</p>
+        </div>
+    </section>
+
+    <!-- Current Weather Section -->
+    <section id="current-weather" class="hidden">
+        <h2>Current Weather</h2>
+        <div class="weather-card current">
+            <h3 id="cityName">City Name</h3>
+            <p id="lastUpdated" class="last-updated"></p>
+            <div class="weather-main">
+                <span id="currentIcon" class="weather-icon">🌡️</span>
+                <span id="currentTemp" class="temperature">--°C</span>
+            </div>
+            <div class="weather-details">
+                <p><strong>Condition:</strong> <span id="currentCondition">--</span></p>
+                <p><strong>Humidity:</strong> <span id="currentHumidity">--</span>%</p>
+                <p><strong>Wind Speed:</strong> <span id="currentWind">--</span> km/h</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section id="prediction-section" class="hidden">
+        <h2>📊 7-Day Prediction (Based on 5-Year History)</h2>
+        <p class="prediction-note">
+            These predictions are calculated from average weather data 
+            for these dates over the past 5 years.
+        </p>
+        <div id="prediction-cards" class="prediction-grid">
+            <!-- Prediction cards will be inserted here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Historical Comparison Section -->
+    <section id="history-section" class="hidden">
+        <h2>📈 Historical Comparison</h2>
+        <p>How today compares to the same date in previous years:</p>
+        <div id="history-cards" class="history-grid">
+            <!-- History cards will be inserted here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Data provided by <a href="https://open-meteo.com/" target="_blank">Open-Meteo API</a></p>
+        <p>Predictions are based on historical averages, not real-time meteorological models.</p>
+        <p class="made-with">Made with ❤️ while learning to code</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
